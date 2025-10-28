@@ -1,12 +1,14 @@
+<!-- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luxoft BUS TEAM - Album Release</title>
-    <!-- Use Tailwind CSS for a clean, responsive design -->
+    <!-- Use Tailwind CSS for a clean, responsive design 
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Use Inter font from Google Fonts -->
+    <!-- Use Inter font from Google Fonts 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,10 +26,10 @@
 <body class="bg-gray-900 text-gray-200">
 
     <div class="min-h-screen flex flex-col items-center justify-center p-4 bg-pattern">
-        <!-- Main Content Area -->
+        <!-- Main Content Area 
         <div class="bg-gray-800 bg-opacity-90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 max-w-2xl w-full text-center space-y-8">
             
-            <!-- Artist and Album Info -->
+            <!-- Artist and Album Info 
             <div class="space-y-4">
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">Luxoft BUS TEAM</h1>
                 <h2 class="text-xl md:text-2xl text-yellow-400 font-semibold uppercase tracking-wider">The New Album is Here!</h2>
@@ -36,7 +38,7 @@
                 </p>
             </div>
 
-            <!-- Voting Section -->
+            <!-- Voting Section 
             <div id="voting-section" class="bg-gray-700 p-6 rounded-2xl border border-gray-600 shadow-inner">
                 <h3 class="text-2xl font-bold text-white mb-4">Help Us Choose the Official Album Title!</h3>
                 <p class="text-gray-300 mb-6">Vote for your favorite title and become part of LuxoftMarcin's history.</p>
@@ -60,7 +62,7 @@
                 <p id="vote-message" class="mt-4 text-green-400 font-semibold"></p>
             </div>
 
-            <!-- Contribution Form -->
+            <!-- Contribution Form 
             <div id="contribution-section" class="bg-gray-700 p-6 rounded-2xl border border-gray-600 shadow-inner">
                 <h3 class="text-2xl font-bold text-white mb-4">Cash In & Support the Cause</h3>
                 <p class="text-gray-300 mb-6">Every contribution helps the team continue their relentless work. Your support makes a difference.</p>
@@ -81,7 +83,7 @@
                 <p id="contribution-message" class="mt-4 text-green-400 font-semibold"></p>
             </div>
             
-            <!-- Message Box -->
+            <!-- Message Box 
             <div id="message-box" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 hidden z-50">
                 <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 max-w-sm w-full text-center">
                     <h4 id="message-title" class="text-xl font-bold mb-2"></h4>
@@ -94,7 +96,7 @@
 
     </div>
 
-    <!-- JavaScript for voting and contribution logic -->
+    <!-- JavaScript for voting and contribution logic 
     <script>
         // Function to show a custom message box instead of using alert()
         function showMessage(title, content) {
@@ -104,8 +106,8 @@
         }
 
         // Function to hide the custom message box
-        function hideMessage() {
-            document.getElementById('message-box').classList.add('hidden');
+        //function hideMessage() {
+           // document.getElementById('message-box').classList.add('hidden');
         }
 
         // Function to handle the vote submission
@@ -143,3 +145,549 @@
     </script>
 </body>
 </html>
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxoft Review Team Lottery Wheel</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for sound generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Creepster&display=swap');
+        
+        /* Custom styles for the spooky theme and wheel */
+        :root {
+            --primary-orange: #ff8c00; /* Deep Orange */
+            --secondary-purple: #7a00cc; /* Deep Violet */
+            --dark-background: #1a1a2e; /* Dark Navy/Black */
+            --text-color: #f0f0f0;
+            --wheel-size: 650px; /* INCREASED SIZE */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-background);
+            color: var(--text-color);
+            transition: background-color 0.5s;
+        }
+
+        /* Specific styles for the canvas element */
+        #wheelCanvas {
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.5), 0 0 20px rgba(122, 0, 204, 0.4);
+            border: 10px solid var(--primary-orange);
+            border-radius: 50%;
+            transition: transform 5s cubic-bezier(0.25, 0.1, 0, 1); /* Slower, easing spin */
+        }
+
+        /* Pointer style - the spooky bat on top */
+        .pointer {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 40px solid var(--primary-orange);
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+            z-index: 10;
+        }
+
+        /* New: CSS for the independently spinning hub */
+        @keyframes continuousSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .hub {
+            position: absolute;
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%;
+            background-color: var(--secondary-purple);
+            border: 5px solid var(--primary-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s; 
+        }
+
+        .hub-spinning {
+            animation: continuousSpin 1s linear infinite;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            :root {
+                --wheel-size: 400px; /* INCREASED MOBILE SIZE */
+            }
+            .pointer {
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-top: 25px solid var(--primary-orange);
+            }
+            .hub {
+                width: 80px; 
+                height: 80px;
+            }
+            /* Adjust prize list size for mobile */
+            .prize-item {
+                 font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Header and Info -->
+    <header class="text-center mb-8">
+        <h1 class="text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-red-600 font-[Creepster] tracking-widest sm:text-7xl">
+            Luxoft Lottery
+        </h1>
+        <p class="text-lg mt-2 text-gray-300">
+            All Saints' Day Review Team Raffle! Good luck.
+        </p>
+    </header>
+
+    <!-- New Payment Box -->
+    <div class="mb-8 p-4 bg-yellow-900/50 border-2 border-yellow-500 rounded-xl text-center w-full max-w-md shadow-xl">
+        <p class="text-xl font-bold text-yellow-300 mb-2">GIVE MARCIN 5$</p>
+        <!-- UPDATED TEXT -->
+        <p class="text-sm text-gray-300 mb-3">AND YOU WILL PLAY IN THIS PRIZE-GUARANTEED LOTTERY. IT'S BETTER THAN TEMU.</p>
+        <label for="paymentInput" class="block text-md font-medium mb-2 text-gray-100">Enter the required amount (5):</label>
+        <input type="number" id="paymentInput" placeholder="0" value="" min="0" 
+               class="w-full p-2 text-center text-gray-900 bg-white rounded-lg focus:ring-primary-orange focus:border-primary-orange transition" 
+               oninput="checkPayment()">
+    </div>
+
+    <!-- Wheel Container -->
+    <div class="relative flex items-center justify-center" 
+         style="width: var(--wheel-size); height: var(--wheel-size);">
+
+        <!-- The Pointer (Bat) -->
+        <div id="wheelPointer" class="pointer"></div>
+
+        <!-- The Canvas Wheel -->
+        <canvas id="wheelCanvas" 
+                width="650" height="650" 
+                class="w-full h-full rounded-full"></canvas>
+        
+        <!-- NEW: The independent, spinning hub -->
+        <div id="wheelHub" class="hub">
+            <span class="text-white font-bold text-xl">SPIN</span>
+        </div>
+    </div>
+
+    <!-- Controls and Result -->
+    <div class="mt-8 flex flex-col items-center w-full max-w-md">
+        <button id="spinButton" disabled
+                class="w-full py-3 px-6 text-xl font-bold rounded-xl shadow-lg transition transform duration-300
+                       bg-green-600 hover:bg-green-700 active:scale-95 text-white
+                       hover:shadow-[0_0_15px_rgba(52,211,153,0.8)] disabled:opacity-50 disabled:cursor-not-allowed"
+                onclick="spinWheel()">
+            Spin the Wheel!
+        </button>
+
+        <div id="resultMessage" class="mt-6 p-4 rounded-xl text-center min-h-[4rem] transition-all duration-500
+                                       text-2xl font-bold bg-gray-800 border-2 border-transparent">
+            Enter 5 to play!
+        </div>
+    </div>
+
+    <!-- Prize List Container -->
+    <div id="prizeListContainer" class="mt-8 w-full max-w-lg p-6 bg-gray-900 rounded-xl shadow-2xl border border-primary-orange">
+        <h3 class="text-2xl font-bold text-center mb-4 text-yellow-400">Prize List</h3>
+        <ul id="prizeList" class="space-y-2 text-left text-gray-300">
+            <!-- List items populated by JavaScript -->
+        </ul>
+    </div>
+    
+    <!-- Loading Firebase and Script -->
+    <script type="module">
+        // --- Firebase Setup (Mandatory Boilerplate) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId = 'anonymous';
+
+        async function initializeFirebase() {
+            if (Object.keys(firebaseConfig).length === 0) {
+                console.warn("Firebase configuration is missing. Running without full persistence setup.");
+                return;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                setLogLevel('Debug');
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log(`User signed in: ${userId}`);
+                    } else {
+                        console.log("User signed out.");
+                    }
+                });
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+            }
+        }
+
+        // Initialize Firebase on load (if config exists)
+        window.onload = initializeFirebase;
+    </script>
+
+    <script>
+        // --- Wheel Logic ---
+
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinButton = document.getElementById('spinButton');
+        const resultMessage = document.getElementById('resultMessage');
+        const wheelHub = document.getElementById('wheelHub'); 
+        const paymentInput = document.getElementById('paymentInput'); 
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = canvas.width / 2 - 20;
+
+        let isSpinning = false;
+        let currentRotation = 0;
+        
+        // --- AUDIO VARIABLES ---
+        let bgmInitialized = false;
+        let cheerSynth; 
+        let bgmLoop;
+        let cheerSFX; // Heavenly SFX synth
+        // --- END AUDIO VARIABLES ---
+
+        // PRIZE LIST UPDATED: wheelText is now just the number (1-10)
+        const prizes = [
+            { wheelText: "1", resultText: "Breakfast with Denis 🥐", segmentIcon: "🥐", color: "#ff4d4d", chance: 1 }, 
+            { wheelText: "2", resultText: "A walk with Maria's cats 🐾", segmentIcon: "🐾", color: "#ff9800", chance: 1 }, 
+            { wheelText: "3", resultText: "A gym session with Mr. Buko 💪", segmentIcon: "💪", color: "#1abc9c", chance: 1 }, 
+            { wheelText: "4", resultText: "Bundles with no special places 🏷️", segmentIcon: "🏷️", color: "#03a9f4", chance: 1 }, 
+            { wheelText: "5", resultText: "Halloween make up session with Remi 💄", segmentIcon: "💄", color: "#e74c3c", chance: 1 },
+            { wheelText: "6", resultText: "No validation of your results 📝", segmentIcon: "📝", color: "#9b59b6", chance: 1 },
+            { wheelText: "7", resultText: "A PAY RISE 💰", segmentIcon: "💰", color: "#f1c40f", chance: 1 },
+            { wheelText: "8", resultText: "A week off 🏝️", segmentIcon: "🏝️", color: "#3498db", chance: 1 },
+            { wheelText: "9", resultText: "An access to Grafana :) 📊", segmentIcon: "📊", color: "#2ecc71", chance: 1 },
+            { wheelText: "10", resultText: "A week at Jesus' place 🙏", segmentIcon: "🙏", color: "#d35400", chance: 1 },
+        ];
+
+        const numSegments = prizes.length; 
+        const anglePerSegment = (2 * Math.PI) / numSegments;
+        const anglePerSegmentDeg = 360 / numSegments; 
+        const POINTER_ANGLE_DEG = 270; 
+
+        /**
+         * Initializes the Tone.js instruments for the cheerful background melody and SFX.
+         */
+        function initializeAudioBGM() {
+            if (bgmInitialized) return;
+
+            // Define a cheerful C Major Pentatonic scale
+            const cheerfulScale = ["C4", "D4", "E4", "G4", "A4", "C5"]; 
+            
+            // 1. Create a Reverb effect for space/ambiance
+            const reverb = new Tone.Reverb({ 
+                decay: 2,           // Decay time of 2 seconds
+                preDelay: 0.01      // Short pre-delay
+            }).toDestination(); 
+
+            // 2. Setup Synth for a warm, bell-like/plucked sound (BGM)
+            cheerSynth = new Tone.Synth({
+                oscillator: { type: 'triangle' }, // Triangle wave for a smoother, clearer sound
+                envelope: { 
+                    attack: 0.1,    // Gentler attack
+                    decay: 0.8,     // Moderate decay
+                    sustain: 0.3,   // Some sustain
+                    release: 2      // Long release for a bell-like ring
+                },
+                volume: -12 // Quiet background music
+            }).connect(reverb); // Connect synth to reverb effect
+            
+            // 3. Create a Pattern that plays random notes from the cheerful scale
+            bgmLoop = new Tone.Pattern(
+                (time, note) => {
+                    cheerSynth.triggerAttackRelease(note, "4n", time); // Trigger the random note with a quarter note duration
+                }, 
+                cheerfulScale,
+                "random" // Play notes in random order
+            ); 
+
+            Tone.Transport.bpm.value = 110; // Moderate, cheerful tempo
+
+            // --- HEAVENLY SFX SETUP (PolySynth with Delay & Reverb) ---
+            
+            // 4. Ethereal Effects Chain
+            const angelicDelay = new Tone.PingPongDelay({
+                delayTime: "8n", // Quick, rhythmic delay
+                feedback: 0.4,
+                wet: 0.5
+            }).toDestination();
+            
+            const angelicReverb = new Tone.Reverb({
+                decay: 5, // Very long decay for vastness (5 seconds)
+                preDelay: 0.2
+            }).connect(angelicDelay); // Reverb feeds into delay
+            
+            // 5. PolySynth for the pure, chime-like chord
+            cheerSFX = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'sine' }, // Pure sine wave for a clean chime
+                envelope: {
+                    attack: 0.05, // Quick attack
+                    decay: 0.5,
+                    sustain: 0.0,
+                    release: 2.0 // Long release for a lingering chime
+                },
+                volume: -8 // Clear, prominent sound
+            }).connect(angelicReverb);
+            // --- END SFX SETUP ---
+            
+            bgmInitialized = true;
+        }
+
+        /**
+         * Triggers the heavenly sound effect (Major chord chime).
+         */
+        function playCheerSFX() {
+            if (cheerSFX) {
+                // Play a high C Major chord (C5, E5, G5) for an ethereal/chime effect
+                cheerSFX.triggerAttackRelease(["C5", "E5", "G5"], "1n"); // 1n = 1 second duration
+            }
+        }
+
+
+        /**
+         * Draws the prize wheel on the canvas, showing only the number and icon.
+         */
+        function drawWheel() {
+            const currentRadius = canvas.width / 2 - 20;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSegments; i++) {
+                const startAngle = i * anglePerSegment;
+                const endAngle = (i + 1) * anglePerSegment;
+
+                // Draw segment arc
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, currentRadius, startAngle, endAngle);
+                ctx.closePath();
+
+                ctx.fillStyle = prizes[i].color;
+                ctx.fill();
+
+                // Draw segment borders
+                ctx.strokeStyle = var2hex(getComputedStyle(document.body).getPropertyValue('--dark-background'));
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // --- Draw Segment Content ---
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + anglePerSegment / 2); // Rotate to the center of the segment
+
+                // 1. Draw the Icon (closer to the center)
+                ctx.font = '36px sans-serif'; 
+                ctx.fillText(prizes[i].segmentIcon, currentRadius * 0.45, 0); 
+
+                // 2. Draw Prize Number (The prominent identifier)
+                ctx.fillStyle = var2hex(getComputedStyle(document.body).getPropertyValue('--text-color'));
+                ctx.font = 'bold 48px Inter'; 
+                ctx.fillText(prizes[i].wheelText, currentRadius * 0.78, 5); 
+
+                ctx.restore();
+            }
+        }
+
+        /**
+         * Populates the prize list below the wheel based on the prizes array.
+         */
+        function renderPrizeList() {
+            const listElement = document.getElementById('prizeList');
+            listElement.innerHTML = ''; // Clear existing list
+
+            prizes.forEach((prize, index) => {
+                const li = document.createElement('li');
+                li.className = 'prize-item flex items-center text-lg';
+                li.innerHTML = `<span class="font-extrabold text-xl w-10 text-primary-orange">${prize.wheelText}.</span> 
+                                <span class="ml-2">${prize.resultText}</span>`;
+                listElement.appendChild(li);
+            });
+        }
+
+        /**
+         * Utility to convert CSS variable color to hex for Canvas fillStyle.
+         */
+        function var2hex(cssVar) {
+            if (cssVar.startsWith('#')) return cssVar;
+            const temp = document.createElement('div');
+            temp.style.color = cssVar;
+            document.body.appendChild(temp);
+            const rgb = window.getComputedStyle(temp).color;
+            document.body.removeChild(temp);
+            
+            if (rgb.startsWith('rgb')) {
+                const parts = rgb.match(/\d+/g);
+                if (parts && parts.length === 3) {
+                    return "#" + parts.map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
+                }
+            }
+            return cssVar; 
+        }
+
+        /**
+         * Checks the payment input and enables/disables the spin button.
+         */
+        window.checkPayment = function() {
+            const isPrizeDisplayed = resultMessage.classList.contains('bg-yellow-900/50');
+
+            if (parseFloat(paymentInput.value) === 5) {
+                spinButton.disabled = false;
+                
+                if (!isPrizeDisplayed) {
+                    resultMessage.innerHTML = 'Payment received! Spin the wheel!';
+                    resultMessage.classList.remove('bg-gray-800');
+                    resultMessage.classList.add('bg-green-700/50', 'border-green-500');
+                } else {
+                    resultMessage.innerHTML = `New payment received! Your last win was: <span class="text-yellow-300">${resultMessage.querySelector('span')?.textContent || '...'}</span>`;
+                }
+            } else {
+                spinButton.disabled = true;
+                
+                if (!isPrizeDisplayed) {
+                    resultMessage.innerHTML = 'Enter 5 to play!';
+                    resultMessage.classList.remove('bg-green-700/50', 'border-green-500');
+                    resultMessage.classList.add('bg-gray-800');
+                }
+            }
+        }
+
+
+        /**
+         * Calculates the random winning prize and spins the wheel.
+         */
+        window.spinWheel = async function() {
+            if (isSpinning) return;
+            isSpinning = true;
+            
+            // 1. Disable controls
+            spinButton.disabled = true;
+            paymentInput.disabled = true;
+            
+            // 2. IMPORTANT: Clear the input value immediately to enforce a new payment for the next spin.
+            paymentInput.value = ''; 
+            
+            // Clear winning classes if spinning again
+            resultMessage.classList.remove('border-yellow-500', 'bg-yellow-900/50', 'bg-green-700/50', 'border-green-500'); 
+
+            resultMessage.innerHTML = 'Spinning... Good luck!';
+            resultMessage.className = 'mt-6 p-4 rounded-xl text-center min-h-[4rem] text-2xl font-bold bg-gray-800 border-2 border-transparent transition-all duration-500';
+
+            // --- AUDIO START: Initialize and start BGM on first click ---
+            if (Tone.context.state !== 'running') {
+                await Tone.start();
+            }
+            if (!bgmInitialized) {
+                initializeAudioBGM();
+                // Start the loop only once after initialization
+                Tone.Transport.start(); 
+                bgmLoop.start(0);
+            }
+            // --- END AUDIO START ---
+
+            // START HUB SPINNING
+            wheelHub.classList.add('hub-spinning');
+            
+            // 1. Determine the winner (random segment index)
+            const winningIndex = Math.floor(Math.random() * numSegments);
+            const winningPrizeData = prizes[winningIndex];
+
+            // 2. Capture the exact visible text (Name + Icon)
+            const visiblePrize = winningPrizeData.resultText; 
+            
+            // 3. Calculate the rotation angle for the winning segment to land at the pointer (top center).
+            const winningStartAngleDeg = winningIndex * anglePerSegmentDeg;
+            const winningCenterAngleDeg = winningStartAngleDeg + anglePerSegmentDeg / 2;
+
+            const targetOffset = (POINTER_ANGLE_DEG - winningCenterAngleDeg + 360) % 360;
+
+            // 4. Add a large number of full rotations (e.g., 5 full spins = 1800 degrees)
+            const fullSpins = 5 * 360; 
+
+            // 5. Calculate the total rotation needed
+            const totalRotation = currentRotation + fullSpins + targetOffset;
+
+            // 6. Update the current rotation and apply the CSS transformation
+            currentRotation = totalRotation;
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            // 7. Set a timeout to display the result after the CSS animation completes (5s)
+            setTimeout(() => {
+                
+                // STOP HUB SPINNING
+                wheelHub.classList.remove('hub-spinning');
+
+                isSpinning = false;
+                
+                // Re-enable input so the user can type the new payment
+                paymentInput.disabled = false; 
+                
+                displayResult(visiblePrize); 
+            }, 5200); // 200ms extra for safety
+        }
+
+        /**
+         * Updates the UI with the winning prize.
+         */
+        window.displayResult = function(prize) {
+            // 1. Play the cheering sound effect
+            playCheerSFX(); 
+            
+            // 2. Display the prize prominently and permanently (until the next spin).
+            resultMessage.innerHTML = `CONGRATULATIONS! You won: <span class="text-yellow-300">${prize}</span>`;
+            resultMessage.className = 'mt-6 p-4 rounded-xl text-center min-h-[4rem] text-2xl font-bold border-4 border-yellow-500 bg-yellow-900/50 shadow-xl transition-all duration-500';
+            
+            checkPayment();
+        }
+
+        // Initial calls
+        drawWheel();
+        renderPrizeList();
+        checkPayment();
+
+        // Handle canvas resizing for responsiveness (redrawing on container size change)
+        window.addEventListener('resize', () => {
+             drawWheel();
+        });
+    </script>
+</body>
+</html>
+
